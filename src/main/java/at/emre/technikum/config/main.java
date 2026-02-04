@@ -1,12 +1,15 @@
 package at.emre.technikum.config;
 
 import at.emre.technikum.model.User;
-import at.emre.technikum.service.Todo;
+import at.emre.technikum.repository.UserRepository;
+import at.emre.technikum.service.TodoService;
+import at.emre.technikum.service.UserService;
 import java.util.Scanner;
 
 public class main {
     public static void main(String[] args) {
 
+        UserService userService = new UserService();
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Enter your name: ");
@@ -19,11 +22,11 @@ public class main {
         System.out.println("Enter your email: ");
         String email = sc.nextLine();
 
-        User u = new User(name, age, email);
+        userService.register(new User(name,age,email));
 
-        System.out.println("User: " + u.getName() + ", Email: " + u.getEmail() + ", Age: " + u.getAge());
+        //System.out.println("User: " + u.getName() + ", Email: " + u.getEmail() + ", Age: " + u.getAge());
 
-        Todo todo = new Todo();
+        TodoService todo = new TodoService();
 
         int choice;
         do {

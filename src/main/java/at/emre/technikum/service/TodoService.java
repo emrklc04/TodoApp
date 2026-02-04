@@ -1,7 +1,7 @@
 package at.emre.technikum.service;
 import java.util.ArrayList;
 
-public class Todo {
+public class TodoService {
     ArrayList <String> TodoList = new ArrayList<String>();
 
     public void add(String s){
